@@ -96,7 +96,7 @@ with it.
 
 ## Development status
 
-selexprepR is in the Bioconductor development branch. Development of the R
+selexprepR is part of Bioconductor since release 3.24. Development of the R
 package is hosted at <https://github.com/marcorotanegroni/selexprepR>; the
 original Python implementation remains available at
 <https://github.com/marcorotanegroni/selexprep>.
