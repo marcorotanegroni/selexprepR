@@ -24,10 +24,14 @@ jobs:
             r: '4.6'
             bioc: '3.24'
             artifact: release
+            check_args: ''
           - name: R-devel / Bioconductor devel
             r: 'devel'
             bioc: 'devel'
             artifact: devel
+            # The release job checks the PDF manual; with TinyTeX it fails
+            # to build on R-devel, where Bioconductor's own build checks it.
+            check_args: '--no-manual'
 
     steps:
       - uses: actions/checkout@v5
@@ -99,7 +103,7 @@ jobs:
         run: R CMD build .
 
       - name: R CMD check
-        run: R CMD check --no-build-vignettes selexprepR_*.tar.gz
+        run: R CMD check --no-build-vignettes ${{ matrix.check_args }} selexprepR_*.tar.gz
 
       - name: BiocCheck
         shell: Rscript {0}
